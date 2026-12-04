@@ -212,7 +212,10 @@ export function TheDaySection() {
 
         {/* Join Us Online (Zoom Livestream) card */}
         {SITE.livestream.enabled && (
-          <div className="mt-10 rounded-panel border border-sage/50 bg-gradient-to-br from-surface via-ivory to-sage-soft/60 p-6 shadow-card sm:p-8">
+          <div
+            id="zoom"
+            className="mt-10 scroll-mt-24 rounded-panel border border-sage/50 bg-gradient-to-br from-surface via-ivory to-sage-soft/60 p-6 shadow-card sm:p-8"
+          >
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 rounded-full bg-sage-soft px-3.5 py-1 text-xs font-semibold text-ink">
                 <Video className="h-3.5 w-3.5 text-magenta" />

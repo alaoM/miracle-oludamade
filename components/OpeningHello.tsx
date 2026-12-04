@@ -42,7 +42,14 @@ export function OpeningHello() {
   }, []);
 
   useEffect(() => {
-    if (!safeGetSeen()) {
+    const hash = window.location.hash;
+    if (hash === "#zoom") {
+      safeMarkSeen();
+      const target = document.getElementById("zoom");
+      if (target) {
+        target.scrollIntoView({ behavior: "auto", block: "start" });
+      }
+    } else if (!safeGetSeen()) {
       setVisible(true);
       setStage(0);
     }
