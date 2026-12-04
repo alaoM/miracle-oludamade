@@ -33,3 +33,15 @@ next-env.d.ts
 
 # local runtime data (gallery approvals fallback)
 /data/
+
+# rendered Instagram Reels MP4 exports
+/reels-output/
+
+# rendered 300 DPI print suite exports
+/print-designs/
+
+# local design inspiration & offline print/video render scripts
+/jotter_inspo/
+/scripts/render-*.ts
+/images/EMM_9111_(2).JPG
+/images/EMM_9291.JPG

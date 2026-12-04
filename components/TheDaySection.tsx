@@ -1,12 +1,33 @@
 "use client";
 
-import React from "react";
-import { CalendarPlus, Clock, Download, ExternalLink, MapPin, Video } from "lucide-react";
+import React, { useState } from "react";
+import {
+  CalendarPlus,
+  Check,
+  Clock,
+  Copy,
+  Download,
+  ExternalLink,
+  MapPin,
+  Video,
+} from "lucide-react";
 import { SITE } from "@/content/site";
 import { buildGoogleCalendarUrl, downloadIcsFile } from "@/lib/calendar";
 import { BotanicalDivider } from "./Monogram";
 
 export function TheDaySection() {
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  const handleCopy = async (key: string, value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey(null), 2000);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
+
   return (
     <section
       id="the-day"
@@ -147,6 +168,19 @@ export function TheDaySection() {
                   <span>Open in Google Maps</span>
                 </a>
 
+                {event.zoomUrl && (
+                  <a
+                    href={event.zoomUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-magenta/30 bg-onion-soft/60 px-4 py-2 text-sm font-medium text-magenta transition hover:bg-onion-soft"
+                  >
+                    <Video className="h-4 w-4" />
+                    <span>Join on Zoom</span>
+                    <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+                  </a>
+                )}
+
                 <div className="grid grid-cols-2 gap-2">
                   <a
                     href={buildGoogleCalendarUrl(event)}
@@ -179,67 +213,101 @@ export function TheDaySection() {
         {/* Join Us Online (Zoom Livestream) card */}
         {SITE.livestream.enabled && (
           <div className="mt-10 rounded-panel border border-sage/50 bg-gradient-to-br from-surface via-ivory to-sage-soft/60 p-6 shadow-card sm:p-8">
-            <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-              <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 rounded-full bg-sage-soft px-3.5 py-1 text-xs font-semibold text-ink">
-                  <Video className="h-3.5 w-3.5 text-magenta" />
-                  <span>
-                    {SITE.livestream.platform} · {SITE.livestream.scheduleNote}
-                  </span>
-                </div>
-                <h3 className="mt-3 font-display text-3xl font-medium text-ink">
-                  {SITE.livestream.heading}
-                </h3>
-                <p className="mt-2 text-base leading-relaxed text-ink-muted">
-                  {SITE.livestream.description}
-                </p>
-                {(SITE.livestream.meetingId || SITE.livestream.passcode) && (
-                  <div className="mt-3 flex flex-wrap gap-3 text-sm text-ink">
-                    {SITE.livestream.meetingId && (
-                      <span className="rounded-lg border border-ink/10 bg-surface px-3 py-1">
-                        Meeting ID:{" "}
-                        <strong className="font-mono">
-                          {SITE.livestream.meetingId}
-                        </strong>
-                      </span>
-                    )}
-                    {SITE.livestream.passcode && (
-                      <span className="rounded-lg border border-ink/10 bg-surface px-3 py-1">
-                        Passcode:{" "}
-                        <strong className="font-mono">
-                          {SITE.livestream.passcode}
-                        </strong>
-                      </span>
-                    )}
-                  </div>
-                )}
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 rounded-full bg-sage-soft px-3.5 py-1 text-xs font-semibold text-ink">
+                <Video className="h-3.5 w-3.5 text-magenta" />
+                <span>
+                  {SITE.livestream.platform} · {SITE.livestream.scheduleNote}
+                </span>
               </div>
-
-              <div className="w-full shrink-0 md:w-auto">
-                {SITE.livestream.joinUrl ? (
-                  <a
-                    href={SITE.livestream.joinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-magenta px-7 py-3 text-base font-medium text-white shadow-soft transition hover:bg-magenta-dark md:w-auto"
-                  >
-                    <Video className="h-4 w-4" />
-                    <span>Join on Zoom</span>
-                    <ExternalLink className="h-4 w-4 opacity-85" />
-                  </a>
-                ) : (
-                  <div className="flex flex-col items-start md:items-end">
-                    <span className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-magenta/30 bg-onion-soft/75 px-6 py-2.5 text-sm font-medium text-magenta">
-                      <Video className="h-4 w-4" />
-                      <span>{SITE.livestream.comingSoonLabel}</span>
-                    </span>
-                    <p className="mt-2 text-xs text-ink-muted">
-                      Check back closer to the wedding day for the link.
-                    </p>
-                  </div>
-                )}
-              </div>
+              <h3 className="mt-3 font-display text-3xl font-medium text-ink">
+                {SITE.livestream.heading}
+              </h3>
+              <p className="mt-2 text-base leading-relaxed text-ink-muted">
+                {SITE.livestream.description}
+              </p>
             </div>
+
+            {SITE.livestream.sessions.length > 0 ? (
+              <div className="mt-6 grid gap-5 md:grid-cols-2">
+                {SITE.livestream.sessions.map((session) => (
+                  <div
+                    key={session.id}
+                    className="flex flex-col justify-between rounded-2xl border border-ink/10 bg-surface/95 p-5 shadow-sm"
+                  >
+                    <div>
+                      <div className="inline-flex items-center gap-1.5 rounded-full bg-onion-soft px-3 py-1 text-xs font-medium text-magenta">
+                        <Clock className="h-3.5 w-3.5" />
+                        <span>{session.timeDisplay}</span>
+                      </div>
+                      <h4 className="mt-3 font-display text-2xl font-medium text-ink">
+                        {session.title}
+                      </h4>
+
+                      <div className="mt-3 flex flex-wrap gap-2 text-xs text-ink sm:text-sm">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleCopy(`${session.id}-id`, session.meetingId)
+                          }
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-ink/10 bg-ivory px-3 py-1.5 transition hover:border-magenta"
+                          title="Copy Meeting ID"
+                        >
+                          <span className="text-ink-muted">Meeting ID:</span>
+                          <strong className="font-mono">
+                            {session.meetingId}
+                          </strong>
+                          {copiedKey === `${session.id}-id` ? (
+                            <Check className="h-3.5 w-3.5 text-sage" />
+                          ) : (
+                            <Copy className="h-3.5 w-3.5 text-ink-muted" />
+                          )}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleCopy(`${session.id}-pass`, session.passcode)
+                          }
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-ink/10 bg-ivory px-3 py-1.5 transition hover:border-magenta"
+                          title="Copy Passcode"
+                        >
+                          <span className="text-ink-muted">Passcode:</span>
+                          <strong className="font-mono">
+                            {session.passcode}
+                          </strong>
+                          {copiedKey === `${session.id}-pass` ? (
+                            <Check className="h-3.5 w-3.5 text-sage" />
+                          ) : (
+                            <Copy className="h-3.5 w-3.5 text-ink-muted" />
+                          )}
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="mt-5">
+                      <a
+                        href={session.joinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-magenta px-6 py-2.5 text-sm font-medium text-white shadow-soft transition hover:bg-magenta-dark"
+                      >
+                        <Video className="h-4 w-4" />
+                        <span>Join {session.title} on Zoom</span>
+                        <ExternalLink className="h-4 w-4 opacity-85" />
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="mt-5">
+                <span className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-magenta/30 bg-onion-soft/75 px-6 py-2.5 text-sm font-medium text-magenta">
+                  <Video className="h-4 w-4" />
+                  <span>{SITE.livestream.comingSoonLabel}</span>
+                </span>
+              </div>
+            )}
           </div>
         )}
 

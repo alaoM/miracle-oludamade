@@ -162,10 +162,26 @@ export const SITE = {
     scheduleNote: "Saturday, 5 December 2026 · WAT",
     description:
       "Can’t make it to Ilorin in person? Celebrate with us from anywhere in the world via Zoom. We’d love to feel your presence and prayers online.",
-    /** TODO: paste your Zoom join link here when ready */
-    joinUrl: "",
-    meetingId: "",
-    passcode: "",
+    sessions: [
+      {
+        id: "engagement-zoom",
+        title: "Engagement Ceremony",
+        timeDisplay: "7:30 AM (WAT)",
+        joinUrl:
+          "https://us06web.zoom.us/j/82532427338?pwd=BfJD9vW8U8WZh56uYXCyKMpZOIHC0f.1",
+        meetingId: "825 3242 7338",
+        passcode: "550985",
+      },
+      {
+        id: "wedding-reception-zoom",
+        title: "Church Wedding & Reception",
+        timeDisplay: "11:00 AM & 1:30 PM (WAT)",
+        joinUrl:
+          "https://us06web.zoom.us/j/87507709678?pwd=SI8LbZxSB4pNaTU4bJ8aw31CpaZZ8o.1",
+        meetingId: "875 0770 9678",
+        passcode: "745040",
+      },
+    ],
     comingSoonLabel: "Zoom link coming soon",
   } as LivestreamInfo,
 
@@ -354,6 +370,8 @@ export const SITE = {
       mapsQuery: "Excellence Hall, Pipeline Area, Ilorin, Kwara State, Nigeria",
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=Excellence+Hall+Pipeline+Area+Ilorin+Kwara+State+Nigeria",
+      zoomUrl:
+        "https://us06web.zoom.us/j/82532427338?pwd=BfJD9vW8U8WZh56uYXCyKMpZOIHC0f.1",
       description:
         "Our traditional engagement ceremony opens the morning with family prayers, joy and celebration.",
     },
@@ -369,6 +387,8 @@ export const SITE = {
       mapsQuery: "Emmanuel Baptist Church, Sabo Oke, Ilorin, Kwara State, Nigeria",
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=Emmanuel+Baptist+Church+Sabo+Oke+Ilorin+Kwara+State+Nigeria",
+      zoomUrl:
+        "https://us06web.zoom.us/j/87507709678?pwd=SI8LbZxSB4pNaTU4bJ8aw31CpaZZ8o.1",
       description:
         "We exchange our vows and receive God’s blessing surrounded by our loved ones.",
     },
@@ -384,6 +404,8 @@ export const SITE = {
       mapsQuery: "Excellence Hall, Pipeline Area, Ilorin, Kwara State, Nigeria",
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=Excellence+Hall+Pipeline+Area+Ilorin+Kwara+State+Nigeria",
+      zoomUrl:
+        "https://us06web.zoom.us/j/87507709678?pwd=SI8LbZxSB4pNaTU4bJ8aw31CpaZZ8o.1",
       description:
         "Good food, warm toasts, music and dancing as we celebrate the start of our forever.",
     },

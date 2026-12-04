@@ -27,6 +27,7 @@ export interface WeddingEvent {
   mapsQuery: string;
   /** TODO: swap in exact Google Maps pin URL when confirmed */
   mapsUrl: string;
+  zoomUrl?: string;
   description: string;
 }
 
@@ -67,16 +68,22 @@ export interface ContactPerson {
   telHref: string;
 }
 
+export interface LivestreamSession {
+  id: string;
+  title: string;
+  timeDisplay: string;
+  joinUrl: string;
+  meetingId: string;
+  passcode: string;
+}
+
 export interface LivestreamInfo {
   enabled: boolean;
   heading: string;
   platform: string;
   scheduleNote: string;
   description: string;
-  /** TODO: paste Zoom join URL when ready */
-  joinUrl: string;
-  meetingId?: string;
-  passcode?: string;
+  sessions: LivestreamSession[];
   comingSoonLabel: string;
 }
 
